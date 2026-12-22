@@ -24,6 +24,6 @@ def tokenize(equation: str, symbols: set[str]) -> list[str | float]:
                 errors.invalid_character(position, ch)
 
     if token:
-        tokens.append(float(token))
+        tokens.append(float(token)) if token[-1] != "." else errors.incomplete_float(len(equation) - len(token))
 
     return tokens
