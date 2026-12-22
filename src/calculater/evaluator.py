@@ -21,6 +21,9 @@ def evaluate(
 def _equation(min_priority: int) -> float:
     global position
 
+    if len(tokens) <= 0:
+        errors.empty_equation()
+
     value = _operand()
 
     while _can_evaluate(min_priority):

@@ -11,6 +11,10 @@ def tokens_to_keys(
         if token == "(":
             parentheses_counter += 1
         elif token == ")":
+            if parentheses_counter <= 0:
+                errors.missing_opening_parentheses()
+            if tokens[pos - 1] == "(":
+                errors.empty_parentheses()
             parentheses_counter -= 1
 
         if not isinstance(token, float):

@@ -56,3 +56,11 @@ def missing_operand_right(position: int, operator: str):
         f"syntax error: after {operator} "
         f"at position - {position} must come an operand"
     )
+
+
+def empty_equation():
+    raise CalculatorError("syntax error: no equation")
+
+
+def empty_parentheses():
+    raise CalculatorError("syntax error: empty parentheses")
