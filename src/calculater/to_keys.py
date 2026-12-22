@@ -6,6 +6,7 @@ def tokens_to_keys(
     tokens: list[str | float], operators: OperatorsDictionary
 ) -> list[str | float]:
     parentheses_counter = 0
+    was_tilde = False
 
     for pos, token in enumerate(tokens):
         if token == "(":
@@ -17,11 +18,19 @@ def tokens_to_keys(
                 errors.empty_parentheses()
             parentheses_counter -= 1
 
+        if token == "~":
+            if not was_tilde:
+                was_tilde = True
+            else:
+                errors.subsequent_tilde(pos)
+
         if not isinstance(token, float):
             if token == "-":
                 _resolve_minus(tokens, operators, pos)
-            elif token not in ("(", ")"):
-                tokens[pos] = operators.get_key(token)[0]
+            else:
+                was_tilde = False
+                if token not in ("(", ")"):
+                    tokens[pos] = operators.get_key(token)[0]
 
     if parentheses_counter != 0:
         errors.missing_closing_parentheses() if parentheses_counter > 0 else errors.missing_opening_parentheses()

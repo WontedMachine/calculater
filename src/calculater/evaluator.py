@@ -30,7 +30,9 @@ def _equation(min_priority: int) -> float:
         operator = operators.get_operator(tokens[position])
         position += 1
 
-        if operator.fix == 2:  # postfix
+        if operator.fix == 1:
+            errors.missing_operation_left(position - 1, operator.symbol)
+        elif operator.fix == 2:  # postfix
             if isinstance(value, float):
                 value = operator.function(value)
             else:
@@ -60,6 +62,8 @@ def _operand() -> float:
         return result
 
     operator = operators.get_operator(token)
+    if (position >= len(tokens)):
+        errors.missing_operands(position - 1, operator.symbol)
     operand = _equation(operator.priority + 1)
     if isinstance(operand, float):
         return operator.function(operand)
@@ -72,4 +76,6 @@ def _can_evaluate(min_priority: int) -> bool:
 
     if position >= len(tokens) or tokens[position] == ")":
         return False
+    elif isinstance(tokens[position], float):
+        errors.missing_operation_left(position, tokens[position])
     return operators.get_operator(tokens[position]).priority >= min_priority
