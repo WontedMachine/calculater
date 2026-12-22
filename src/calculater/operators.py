@@ -38,7 +38,7 @@ class OperatorsDictionary:
         return keys
 
 
-def _division(x, y):
+def _division(x:float, y:float) -> float | None:
     try:
         return x / y
     except ZeroDivisionError:
@@ -47,7 +47,7 @@ def _division(x, y):
         errors.overflow_error()
 
 
-def _power(x, y):
+def _power(x:float, y:float)-> float | None:
     try:
         result = x**y
         if isinstance(result, complex):
@@ -60,20 +60,24 @@ def _power(x, y):
         errors.overflow_error()
 
 
-def _modulus(x, y):
+def _modulus(x:float, y:float)-> float | None:
     try:
         return x % y
     except ZeroDivisionError:
         errors.division_by_zero()
 
 
-def _factorial(x):
-    if isinstance(x, float):
+def _factorial(x:float)-> float | None:
+    if x.is_integer():
         if x >= 0:
-            result = 1
-            for num in range(1, x + 1):
-                result *= result
-            return result
+            if x < 171:
+                result = 1
+                for num in range(1, int(x) + 1):
+                    result *= num
+                return result
+            else:
+                errors.overflow_error()
+            errors.overflow_error()
         else:
             errors.negative_factorial()
     else:

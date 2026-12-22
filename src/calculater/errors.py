@@ -7,7 +7,7 @@ def division_by_zero():
 
 
 def overflow_error():
-    return CalculatorError("math error: OverflowError")
+    return CalculatorError("math error: overflow, numbers too large")
 
 
 def no_roots():
