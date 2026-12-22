@@ -86,8 +86,8 @@ def _factorial(x:float)-> float | None:
 
 def _digit_sum(x: float) -> float:
     if x >= 0:
-        str = format(x, '.15f')
-        return float(sum(int(digit) for digit in str if digit.isdigit()))
+        text = format(x, '.15g').split('e')[0]
+        return float(sum(int(digit) for digit in text if digit.isdigit()))
     else:
         errors.negative_digit_sum()
 
