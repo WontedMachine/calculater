@@ -15,7 +15,10 @@ def evaluate(
     operators = operators_dictionary
     position = 0
 
-    return _equation(0)
+    try:
+        return _equation(0)
+    except RecursionError:
+        errors.recursion_too_deep()
 
 
 def _equation(min_priority: int) -> float:
@@ -47,6 +50,9 @@ def _equation(min_priority: int) -> float:
 def _operand() -> float|str:
     global position, operators
 
+    if position >= len(tokens):
+        errors.expected_operand(position + 1)
+
     token = tokens[position]
     position += 1
 
@@ -57,6 +63,9 @@ def _operand() -> float|str:
         result = _equation(0)
         position += 1
         return result
+
+    if token == ")" or operators.get_operator(token).fix != 1:
+        errors.expected_operand(position)
 
     operator = operators.get_operator(token)
     if position >= len(tokens):
@@ -73,6 +82,6 @@ def _can_evaluate(min_priority: int) -> bool:
 
     if position >= len(tokens) or tokens[position] == ")":
         return False
-    elif isinstance(tokens[position], float):
+    elif tokens[position] == "(" or isinstance(tokens[position], float):
         errors.missing_operation_left(position, tokens[position])
     return operators.get_operator(tokens[position]).priority >= min_priority

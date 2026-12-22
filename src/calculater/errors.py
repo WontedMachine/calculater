@@ -40,6 +40,10 @@ def incomplete_float(position: int):
     )
 
 
+def recursion_too_deep():
+    raise CalculatorError("syntax error: expression is nested too deeply")
+
+
 def missing_closing_parentheses():
     raise CalculatorError("syntax error: missing closing parentheses")
 
@@ -47,6 +51,11 @@ def missing_closing_parentheses():
 def missing_opening_parentheses():
     raise CalculatorError("syntax error: missing opening parentheses")
 
+
+def expected_operand(position: int):
+    raise CalculatorError(
+        f"syntax error: expected an operand at position - {position}"
+    )
 
 def missing_operand_left(position: int, operator: str):
     raise CalculatorError(

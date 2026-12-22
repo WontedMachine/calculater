@@ -30,4 +30,7 @@ def tokenize(equation: str, symbols: set[str]) -> list[str | float]:
         tokens.append(float(token)) if token[-1] != "." \
             else errors.incomplete_float(len(equation) - len(token))
 
+    if not tokens:
+        errors.empty_equation()
+
     return tokens
