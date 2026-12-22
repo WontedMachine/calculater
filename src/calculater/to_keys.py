@@ -19,7 +19,7 @@ def tokens_to_keys(
             elif token not in ("(", ")"):
                 tokens[pos] = operators.get_key(token)[0]
 
-    if not parentheses_counter:
+    if parentheses_counter != 0:
         errors.missing_closing_parentheses() if parentheses_counter > 0 else errors.missing_opening_parentheses()
     return tokens
 
