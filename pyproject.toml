@@ -3,3 +3,7 @@ line-length = 79
 
 [tool.ruff.lint]
 select = ["E", "W", "F", "N"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["src/tests"]
