@@ -35,7 +35,7 @@ def invalid_character(position: int, ch: str):
 def incomplete_float(position: int):
     raise CalculatorError(
         "syntax error: float number "
-        f"at position - {position + 1}"
+        f"at position - {position + 1} "
         "must have digits on both sides of the ."
     )
 

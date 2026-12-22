@@ -8,7 +8,7 @@ position: int = 0
 
 
 def evaluate(
-    items: list[str | float], operators_dictionary: OperatorsDictionary
+    items: list[str | float],operators_dictionary: OperatorsDictionary
 ) -> float:
     global tokens, operators, position
     tokens = items
@@ -20,9 +20,6 @@ def evaluate(
 
 def _equation(min_priority: int) -> float:
     global position
-
-    if len(tokens) <= 0:
-        errors.empty_equation()
 
     value = _operand()
 
@@ -47,7 +44,7 @@ def _equation(min_priority: int) -> float:
     return value
 
 
-def _operand() -> float:
+def _operand() -> float|str:
     global position, operators
 
     token = tokens[position]
@@ -62,7 +59,7 @@ def _operand() -> float:
         return result
 
     operator = operators.get_operator(token)
-    if (position >= len(tokens)):
+    if position >= len(tokens):
         errors.missing_operands(position - 1, operator.symbol)
     operand = _equation(operator.priority + 1)
     if isinstance(operand, float):

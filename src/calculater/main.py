@@ -7,7 +7,7 @@ from .evaluator import evaluate
 
 def main():
     equation = input("Please enter an equation: ")
-
+    equation = equation.strip()
     operators = get_operators_dictionary()
 
     try:

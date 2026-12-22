@@ -5,6 +5,9 @@ def tokenize(equation: str, symbols: set[str]) -> list[str | float]:
     tokens = []
     token = ""
 
+    if not equation:
+        errors.empty_equation()
+
     for position, ch in enumerate(equation):
         if ch in "0123456789" or (ch == "." and token and "." not in token):
             token += ch
@@ -24,6 +27,7 @@ def tokenize(equation: str, symbols: set[str]) -> list[str | float]:
                 errors.invalid_character(position, ch)
 
     if token:
-        tokens.append(float(token))
+        tokens.append(float(token)) if token[-1] != "." \
+            else errors.incomplete_float(len(equation) - len(token))
 
     return tokens
