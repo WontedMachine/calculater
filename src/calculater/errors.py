@@ -15,11 +15,15 @@ def no_roots():
 
 
 def negative_factorial():
-    raise CalculatorError("math error: factorial on a negative number")
+    raise CalculatorError("math error: factorial (!) on a negative number")
 
 
 def floating_factorial():
-    raise CalculatorError("math error: factorial on a floating number")
+    raise CalculatorError("math error: factorial (!) on a floating number")
+
+
+def negative_digit_sum():
+    raise CalculatorError("math error: digit sum (#) on a negative number")
 
 
 def invalid_character(position: int, ch: str):

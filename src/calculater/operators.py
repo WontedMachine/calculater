@@ -84,6 +84,14 @@ def _factorial(x:float)-> float | None:
         errors.floating_factorial()
 
 
+def _digit_sum(x: float) -> float:
+    if x >= 0:
+        str = format(x, '.15f')
+        return float(sum(int(digit) for digit in str if digit.isdigit()))
+    else:
+        errors.negative_digit_sum()
+
+
 def get_operators_dictionary() -> OperatorsDictionary:
     operators = OperatorsDictionary()
 
@@ -99,6 +107,7 @@ def get_operators_dictionary() -> OperatorsDictionary:
     operators.add("AVG", Operator("@", 5, 0, lambda x, y: (x + y) / 2))
     operators.add("NEG", Operator("~", 6, 1, lambda x: -x))
     operators.add("FCT", Operator("!", 6, 2, _factorial))
+    operators.add("DGS", Operator("#", 6, 2, _digit_sum))
     operators.add("SGN", Operator("-", 7, 1, lambda x: -x))
 
     return operators
