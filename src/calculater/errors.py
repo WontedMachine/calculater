@@ -56,3 +56,35 @@ def missing_operand_right(position: int, operator: str):
         f"syntax error: after {operator} "
         f"at position - {position} must come an operand"
     )
+
+
+def missing_operands(position: int, operator: str):
+    raise CalculatorError(
+        f"syntax error: {operator} at position - {position} "
+        "is missing operands"
+    )
+
+
+def missing_operation_left(position: int, token: float | str):
+    raise CalculatorError(
+        f"syntax error: before {token} "
+        f"at position - {position} must come an operation"
+    )
+
+
+def missing_operation_right(position: int, num: float):
+    raise CalculatorError(
+        f"syntax error: after {num} "
+        f"at position - {position} must come an operation"
+    )
+
+def empty_equation():
+    raise CalculatorError("syntax error: no equation")
+
+
+def empty_parentheses():
+    raise CalculatorError("syntax error: empty parentheses")
+
+
+def subsequent_tilde(position: int):
+    raise CalculatorError(f"syntax error: subsequent tilde at position {position}")
