@@ -74,7 +74,7 @@ def _factorial(x:float)-> float | None:
                 result = 1
                 for num in range(1, int(x) + 1):
                     result *= num
-                return result
+                return float(result)
             else:
                 errors.overflow_error()
             errors.overflow_error()
