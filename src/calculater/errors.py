@@ -91,4 +91,5 @@ def empty_parentheses():
 
 
 def subsequent_tilde(position: int):
-    raise CalculatorError(f"syntax error: subsequent tilde at position {position}")
+    raise CalculatorError("syntax error: subsequent tilde "
+                          f"at position {position}")

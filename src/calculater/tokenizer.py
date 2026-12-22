@@ -1,4 +1,4 @@
-import errors
+from . import errors
 
 
 def tokenize(equation: str, symbols: set[str]) -> list[str | float]:

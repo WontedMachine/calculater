@@ -1,5 +1,5 @@
-import errors
-from operators import OperatorsDictionary
+from . import errors
+from .operators import OperatorsDictionary
 
 
 def tokens_to_keys(
@@ -33,7 +33,8 @@ def tokens_to_keys(
                     tokens[pos] = operators.get_key(token)[0]
 
     if parentheses_counter != 0:
-        errors.missing_closing_parentheses() if parentheses_counter > 0 else errors.missing_opening_parentheses()
+        errors.missing_closing_parentheses() if parentheses_counter > 0\
+            else errors.missing_opening_parentheses()
     return tokens
 
 

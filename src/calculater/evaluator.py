@@ -1,5 +1,5 @@
-import errors
-from operators import OperatorsDictionary
+from . import errors
+from .operators import OperatorsDictionary
 
 
 tokens: list[str | float] = []

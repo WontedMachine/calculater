@@ -1,8 +1,8 @@
-from errors import CalculatorError
-from operators import get_operators_dictionary
-from tokenizer import tokenize
-from to_keys import tokens_to_keys
-from evaluator import evaluate
+from .errors import CalculatorError
+from .operators import get_operators_dictionary
+from .tokenizer import tokenize
+from .to_keys import tokens_to_keys
+from .evaluator import evaluate
 
 
 def main():
